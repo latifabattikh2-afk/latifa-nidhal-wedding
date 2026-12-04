@@ -3,8 +3,8 @@ const $ = s => document.querySelector(s), all = s => [...document.querySelectorA
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const MAP_Q = 'Flamingo Golf Course, Route de Ouardanine, Monastir, Tunisia';
 const T = {
-en:{hint:"Tap anywhere to begin the music",dir:"Get directions",rsd:"Kindly reply by 31 December 2026",acc:"Joyfully accept",dec:"Regretfully decline",send:"Send reply",rec:"Record a voice message",recf:"Add a voice message (optional)",stop:"Stop",vsend:"Send",again:"Record again",vl:"Voices of Love",fn:"Full name",bl:"A blessing or message (optional)",d:["Days","Hours","Min","Sec"],ok:"Thank you. Your reply is received.",dup:"This name has already replied.",closed:"Replies are now closed.",err:"Something went wrong. Please try again.",vok:"Thank you. Your voice is sent for review.",verr:"Reply saved, but the voice message failed. Please record it again below.",vready:"Every voice tells a story of love. Record, listen, then send.",vden:"Microphone access is needed to record.",lb:"العربية",mon:"Music on",moff:"Music off",merr:"Music unavailable",nx:"Next page",pv:"Previous page"},
-ar:{hint:"المسوا الشاشة لتبدأ الموسيقى",dir:"احصل على الاتجاهات",rsd:"يرجى الرد قبل 31 ديسمبر 2026",acc:"أؤكد حضوري",dec:"أعتذر عن الحضور",send:"إرسال الرد",rec:"سجّل رسالة صوتية",recf:"أضف رسالة صوتية (اختياري)",stop:"إيقاف",vsend:"إرسال",again:"إعادة التسجيل",vl:"أصوات المحبة",fn:"الاسم الكامل",bl:"دعاء أو تهنئة (اختياري)",d:["أيام","ساعات","دقائق","ثواني"],ok:"شكراً لكم. تم استلام ردكم.",dup:"هذا الاسم مسجّل مسبقاً.",closed:"انتهت مهلة الرد.",err:"حدث خطأ. يرجى المحاولة مرة أخرى.",vok:"شكراً لكم. تم إرسال صوتكم للمراجعة.",verr:"تم حفظ ردكم، لكن تعذّر إرسال الرسالة الصوتية. يرجى تسجيلها مرة أخرى أدناه.",vready:"كل صوت يحكي قصة حب. سجّلوا ثم استمعوا ثم أرسلوا.",vden:"يلزم السماح بالميكروفون للتسجيل.",lb:"English",mon:"تشغيل الموسيقى",moff:"إيقاف الموسيقى",merr:"الموسيقى غير متاحة",nx:"الصفحة التالية",pv:"الصفحة السابقة"}};
+en:{hint:"Tap anywhere to begin the music",dir:"Get directions",rsd:"Kindly reply by 31 December 2026",acc:"Joyfully accept",dec:"Regretfully decline",send:"Send reply",rec:"Record a voice message",recf:"Add a voice message (optional)",stop:"Stop",vsend:"Send",again:"Record again",vl:"Voices of Love",fn:"Full name",bl:"A blessing or message (optional)",d:["Days","Hours","Min","Sec"],ok:"Thank you. Your reply is received.",thTitle:"Thank you, {n}",thTitleX:"Thank you, dear guest",thYes:"Your reply has been received. We are so happy to welcome you and can't wait to celebrate together.",thNo:"Your reply has been received. Thank you for letting us know — you will be in our hearts on our special day.",thVoOk:"Your voice message has been sent for review.",thVoErr:"Your reply is saved, but your voice message could not be sent. You can record it again below.",thBack:"Back to the invitation",okY:"Thank you. We look forward to celebrating with you.",okN:"Thank you for letting us know. You will be missed.",pick:"Please choose: joyfully accept or regretfully decline.",dup:"This name has already replied.",closed:"Replies are now closed.",err:"Something went wrong. Please try again.",vok:"Thank you. Your voice is sent for review.",verr:"Reply saved, but the voice message failed. Please record it again below.",vready:"Every voice tells a story of love. Record, listen, then send.",vden:"Microphone access is needed to record.",lb:"العربية",mon:"Music on",moff:"Music off",merr:"Music unavailable",nx:"Next page",pv:"Previous page"},
+ar:{hint:"المسوا الشاشة لتبدأ الموسيقى",dir:"احصل على الاتجاهات",rsd:"يرجى الرد قبل 31 ديسمبر 2026",acc:"أؤكد حضوري",dec:"أعتذر عن الحضور",send:"إرسال الرد",rec:"سجّل رسالة صوتية",recf:"أضف رسالة صوتية (اختياري)",stop:"إيقاف",vsend:"إرسال",again:"إعادة التسجيل",vl:"أصوات المحبة",fn:"الاسم الكامل",bl:"دعاء أو تهنئة (اختياري)",d:["أيام","ساعات","دقائق","ثواني"],ok:"شكراً لكم. تم استلام ردكم.",thTitle:"شكراً لكم يا {n}",thTitleX:"شكراً لكم، ضيفنا العزيز",thYes:"تم استلام ردكم، ويسعدنا أن نرحّب بكم ونتشرّف بحضوركم في يوم فرحتنا.",thNo:"تم استلام ردكم، وشكراً لإبلاغنا. ستكونون في قلوبنا يوم فرحتنا.",thVoOk:"تم إرسال رسالتكم الصوتية للمراجعة.",thVoErr:"تم حفظ ردكم، لكن تعذّر إرسال الرسالة الصوتية. يمكنكم تسجيلها مرة أخرى أدناه.",thBack:"العودة للدعوة",okY:"شكراً لكم. بانتظاركم بكل حب.",okN:"شكراً لإبلاغنا. سنفتقدكم.",pick:"يرجى الاختيار: أؤكد حضوري أو أعتذر عن الحضور.",dup:"هذا الاسم مسجّل مسبقاً.",closed:"انتهت مهلة الرد.",err:"حدث خطأ. يرجى المحاولة مرة أخرى.",vok:"شكراً لكم. تم إرسال صوتكم للمراجعة.",verr:"تم حفظ ردكم، لكن تعذّر إرسال الرسالة الصوتية. يرجى تسجيلها مرة أخرى أدناه.",vready:"كل صوت يحكي قصة حب. سجّلوا ثم استمعوا ثم أرسلوا.",vden:"يلزم السماح بالميكروفون للتسجيل.",lb:"English",mon:"تشغيل الموسيقى",moff:"إيقاف الموسيقى",merr:"الموسيقى غير متاحة",nx:"الصفحة التالية",pv:"الصفحة السابقة"}};
 let L = 'en', started = false, mstate = '';
 const ss = { get: k => { try { return sessionStorage.getItem(k) } catch (e) { return null } }, set: (k, v) => { try { sessionStorage.setItem(k, v) } catch (e) {} } };
 const st = { get: k => { try { return localStorage.getItem(k) } catch (e) { return null } }, set: (k, v) => { try { localStorage.setItem(k, v) } catch (e) {} } };
@@ -21,7 +21,7 @@ function setL(l) {
   all('.msg,#vnote').forEach(e => { if (e.dataset.k) e.textContent = T[l][e.dataset.k] });
   all('[data-rk]').forEach(e => e.textContent = e.dataset.live ? T[l].stop : T[l][e.dataset.rk]);
   all('.arrow.dn').forEach(a => a.setAttribute('aria-label', T[l].nx)); all('.arrow.upb').forEach(a => a.setAttribute('aria-label', T[l].pv));
-  $('#lb').textContent = T[l].lb; mlabel(); tick();
+  $('#lb').textContent = T[l].lb; mlabel(); tick(); if (typeof renderThanks === 'function') renderThanks();
 }
 $('#lb').onclick = () => setL(L == 'en' ? 'ar' : 'en');
 
@@ -140,13 +140,13 @@ function petals() {
     const gr = g.createLinearGradient(-26, -10, 27, 12); gr.addColorStop(0, `rgb(${t[0]},${t[1]},${t[2]})`); gr.addColorStop(1, `rgb(${t[0] - 14},${t[1] - 26},${t[2] - 22})`);
     g.fillStyle = gr; g.shadowColor = 'rgba(80,55,45,.28)'; g.shadowBlur = 4; g.fill(); g.shadowBlur = 0; g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = 1; g.beginPath(); g.moveTo(-20, 0); g.quadraticCurveTo(0, -2, 18, 0); g.stroke(); return s });
   const pick = () => { let r = Math.random(), i = 0; while (i < wts.length - 1 && r > wts[i]) { r -= wts[i]; i++ } return i };
-  const sc = W / 390, P = Array.from({ length: 18 }, (_, i) => ({ k: pick(), d: i * .34 + Math.random() * .3, x: W * (.04 + Math.random() * .92), sz: (11 + Math.random() * 17) * sc, v: (62 + Math.random() * 48) * sc, amp: (14 + Math.random() * 26) * sc, sf: .5 + Math.random() * .7, ph: Math.random() * 6.28, r0: Math.random() * 6.28, rv: (Math.random() - .5) * 2.2, fs: 1.2 + Math.random() * 2, a: .88 + Math.random() * .1 }));
-  let run = true; petalStop = () => { run = false }; const t0 = performance.now();
+  const sc = W / 390, P = Array.from({ length: 26 }, (_, i) => ({ k: pick(), d: i * .3 + Math.random() * .25, x: W * (.04 + Math.random() * .92), sz: (11 + Math.random() * 17) * sc, v: (62 + Math.random() * 48) * sc, amp: (14 + Math.random() * 26) * sc, sf: .5 + Math.random() * .7, ph: Math.random() * 6.28, r0: Math.random() * 6.28, rv: (Math.random() - .5) * 2.2, fs: 1.2 + Math.random() * 2, a: .88 + Math.random() * .1 }));
+  let run = true, fadeT = 0; petalStop = () => { if (!fadeT) fadeT = performance.now() }; const t0 = performance.now();
   (function f(now) {
-    if (!run) { ctx.clearRect(0, 0, W, H); return } ctx.clearRect(0, 0, W, H); const t = (now - t0) / 1000;
+    const fk = fadeT ? Math.max(0, 1 - (now - fadeT) / 1600) : 1; if (fk <= 0) { ctx.clearRect(0, 0, W, H); return } ctx.clearRect(0, 0, W, H); const t = (now - t0) / 1000;
     for (const p of P) {
       const a = t - p.d; if (a < 0) continue; const y = -p.sz + a * p.v; if (y > H + p.sz) continue; const x = p.x + Math.sin(a * p.sf + p.ph) * p.amp;
-      const al = Math.min(1, a / .9) * Math.min(1, (H + p.sz - y) / (H * .18)) * p.a; if (al <= .01) continue;
+      const al = Math.min(1, a / .9) * Math.min(1, (H + p.sz - y) / (H * .18)) * p.a * fk; if (al <= .01) continue;
       ctx.save(); ctx.globalAlpha = al; ctx.translate(x, y); ctx.rotate(p.r0 + a * p.rv); ctx.scale(1, .35 + .65 * Math.abs(Math.cos(a * p.fs + p.ph))); ctx.drawImage(sprites[p.k], -p.sz / 2, -p.sz / 2, p.sz, p.sz); ctx.restore();
     }
     requestAnimationFrame(f);
@@ -155,10 +155,10 @@ function petals() {
 
 function releaseGate() { if (released || over) return; released = true; clearTimeout(gateTimer); $('#names').classList.remove('show'); runStep(1) }
 const steps = {
-  1: { d: 7600, run() { lay[0].classList.remove('on'); later(() => lay[0].classList.add('gone'), 2800);
+  1: { d: 8600, run() { lay[0].classList.remove('on'); later(() => lay[0].classList.add('gone'), 2800);
       later(() => on(2), 3300); later(() => { lay[1].classList.add('split'); petals() }, 3600); later(() => lay[1].classList.add('gone'), 6300) } },
-  2: { d: 7600, run() { on(3); out(2); later(() => petalStop && petalStop(), 2900) } },
-  3: { d: 7600, run() { on(4); out(3) } },
+  2: { d: 7600, run() { on(3); out(2) } },
+  3: { d: 7600, run() { on(4); out(3); petalStop && petalStop() } },
   4: { d: 7600, run() { on(5); out(4) } }
 };
 function runStep(i) {
@@ -180,6 +180,27 @@ setTimeout(finishStage, 90000); // safety: never leave a visitor locked on the i
   try { await Promise.race([dec, new Promise(r => setTimeout(r, 3500))]) } catch (e) {}
   buildStrips(); setTimeout(beginStage, 250);
 })();
+
+// ---------- RSVP thank-you pop-up
+const tm_ = $('#rsvpThanks'); let tstate = null, tfocus = null;
+function renderThanks() {
+  if (!tstate) return; const S = T[L], n = (tstate.name || '').replace(/\s+/g, ' ').trim();
+  $('#tt').textContent = n ? S.thTitle.replace('{n}', n) : S.thTitleX;
+  $('#tb').textContent = tstate.ans === 'yes' ? S.thYes : S.thNo;
+  const v = $('#tv'); v.hidden = !tstate.voice; if (tstate.voice) v.textContent = tstate.voice === 'ok' ? S.thVoOk : S.thVoErr;
+  $('#tclose').textContent = S.thBack;
+}
+function showThanks(s) {
+  tstate = s; renderThanks(); tfocus = document.activeElement; document.documentElement.classList.add('mlock');
+  tm_.setAttribute('aria-hidden', 'false'); tm_.classList.add('open'); setTimeout(() => $('#tclose').focus({ preventScroll: true }), 80);
+}
+function hideThanks() {
+  if (!tm_.classList.contains('open')) return; tm_.classList.remove('open'); tm_.setAttribute('aria-hidden', 'true');
+  setTimeout(() => { document.documentElement.classList.remove('mlock'); tstate = null }, reduce ? 0 : 650);
+  if (tfocus && tfocus.focus) try { tfocus.focus({ preventScroll: true }) } catch (e) {}
+}
+$('#tclose').onclick = hideThanks; $('#tback').onclick = hideThanks;
+addEventListener('keydown', e => { if (!tm_.classList.contains('open')) return; if (e.key === 'Escape') hideThanks(); else if (e.key === 'Tab') { e.preventDefault(); $('#tclose').focus() } });
 
 // ---------- RSVP + voice (existing Worker API)
 const post = (p, b) => api(p, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(b) });
@@ -206,11 +227,12 @@ if (st.get('ln_token')) unlock();
 $('#rf').onsubmit = async e => {
   e.preventDefault(); const b = $('#rf button[type=submit]'); b.disabled = true;
   if (!open_()) { say($('#rmsg'), 'closed'); b.disabled = false; return }
-  const r = await post('/api/rsvp', { name: $('#rn').value, attending: $('#rf').a.value, message: $('#rm').value });
+  const ans = $('#rf').a.value; if (ans !== 'yes' && ans !== 'no') { say($('#rmsg'), 'pick'); b.disabled = false; return }
+  const r = await post('/api/rsvp', { name: $('#rn').value, attending: ans, message: $('#rm').value });
   if (r.ok) {
     st.set('ln_token', r.d.token); st.set('ln_name', r.d.name);
-    if (fblob) { const u = await upload(fblob); say($('#rmsg'), u.ok ? 'vok' : 'verr'); if (u.ok) fblob = null } else say($('#rmsg'), 'ok');
-    unlock();
+    let voice = ''; if (fblob) { const u = await upload(fblob); voice = u.ok ? 'ok' : 'err'; say($('#rmsg'), u.ok ? 'vok' : 'verr'); if (u.ok) fblob = null } else say($('#rmsg'), ans === 'yes' ? 'okY' : 'okN');
+    unlock(); showThanks({ name: (r.d && r.d.name) || $('#rn').value, ans, voice });
   } else say($('#rmsg'), r.s == 409 ? 'dup' : r.s == 410 ? 'closed' : 'err');
   b.disabled = false;
 };

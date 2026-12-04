@@ -15,7 +15,7 @@ audio{width:100%;margin-top:.4rem}.tabs{display:flex;gap:.4rem;margin:1rem 0;fle
 <div id="app" hidden><header><b>Latifa &amp; Nidhal – Dashboard</b><span><button id="rf">Refresh</button> <button id="lo">Sign out</button></span></header>
 <main><div id="sum"></div><div class="tabs" id="tabs"></div><div id="list"></div></main></div>
 <script>
-const $=s=>document.querySelector(s);let D=null,tab='rsvps';
+const $=s=>document.querySelector(s);let D=null,tab='rsvps',af='all';
 const h=(t,p={},...k)=>{const e=document.createElement(t);Object.assign(e,p);e.append(...k);return e};
 const api=async(p,m='GET',b)=>{const r=await fetch(p,{method:m,headers:b?{'content-type':'application/json'}:{},body:b?JSON.stringify(b):undefined});if(r.status==401&&p!='/api/admin/login'){show(false);throw 0}return r};
 function show(on){$('#login').hidden=on;$('#app').hidden=!on}
@@ -31,9 +31,12 @@ function draw(){const y=D.rsvps.filter(r=>r.attending=='yes').length,n=D.rsvps.l
  $('#sum').textContent=`${y} accepted · ${n} declined · ${D.wishes.filter(w=>w.status=='pending').length} messages and ${D.voices.filter(v=>v.status=='pending').length} voices waiting`;
  const T=[['rsvps','RSVPs'],['wishes','Messages'],['voices','Voices']];$('#tabs').replaceChildren(...T.map(([k,l])=>h('button',{className:k==tab?'on':'',onclick:()=>{tab=k;draw()}},l)));
  const L=$('#list');L.replaceChildren();
- if(tab=='rsvps')D.rsvps.forEach(r=>L.append(h('div',{className:'card'},h('b',{},r.name+' '),h('span',{className:'tag '+r.attending},r.attending=='yes'?'accepts':'declines'),h('br'),h('small',{},r.created_at+(r.message?' · '+r.message:'')),h('div',{className:'act'},h('button',{onclick:()=>act('rsvp',r.id,'delete')},'Delete')))));
+ if(tab=='rsvps'){L.append(h('div',{className:'act'},...[['all','All'],['yes','Accepted'],['no','Declined']].map(([k,l])=>h('button',{className:k==af?'on':'',onclick:()=>{af=k;draw()}},l)),h('button',{onclick:exportCsv},'Export CSV')))}
+ if(tab=='rsvps')D.rsvps.filter(r=>af=='all'||r.attending==af).forEach(r=>L.append(h('div',{className:'card'},h('b',{},r.name+' '),h('span',{className:'tag '+r.attending},r.attending=='yes'?'accepts':'declines'),h('br'),h('small',{},r.created_at+(r.message?' · '+r.message:'')),h('div',{className:'act'},h('button',{onclick:()=>act('rsvp',r.id,'delete')},'Delete')))));
  if(tab=='wishes')D.wishes.forEach(w=>L.append(h('div',{className:'card'},h('b',{},w.name+' '),h('span',{className:'tag '+w.status},w.status),h('p',{},w.message),h('small',{},w.created_at),btns('wish',w))));
  if(tab=='voices')D.voices.forEach(v=>{const a=h('audio',{controls:true,preload:'none'});a.src=`/api/admin/voice/${v.id}/audio`;L.append(h('div',{className:'card'},h('b',{},v.name+' '),h('span',{className:'tag '+v.status},v.status),h('br'),h('small',{},v.created_at),a,btns('voice',v)))});
  if(!L.children.length)L.append(h('p',{},'Nothing yet.'))}
+function exportCsv(){const q=s=>'"'+String(s||'').replace(/"/g,'""')+'"';const rows=[['Name','Answer','Message','Date'],...D.rsvps.map(r=>[r.name,r.attending=='yes'?'Accepted':'Declined',r.message,r.created_at])];
+ const blob=new Blob(['\ufeff'+rows.map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});const u=URL.createObjectURL(blob);const a=h('a',{href:u,download:'rsvp.csv'});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)}
 load();
 </script></body></html>
