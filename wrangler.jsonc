@@ -8,6 +8,10 @@
     "run_worker_first": ["/api/*"]
   },
   "d1_databases": [
-    { "binding": "DB", "database_name": "wedding-db" }
+    {
+      "binding": "DB",
+      "database_name": "wedding-db",
+      "database_id": "1fdcb892-d49e-4874-abdb-81bd830aabc6"
+    }
   ]
 }
